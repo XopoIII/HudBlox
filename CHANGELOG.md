@@ -3,6 +3,26 @@
 Every release is listed here, newest first. The format follows Keep a Changelog, and versions follow
 semantic versioning.
 
+## 0.23.3 - 2026-11-30
+
+A maintenance release. The kit, its API and its measured numbers are those of 0.23.2.
+
+### Changed
+
+- **Specs run on LuneBlox 0.12.2**, from 0.11.4. The update moves Luau from the patched 0.740 to
+  0.748, the release the Roblox client 0.748.0.7481526 runs: the fast flag table is regenerated
+  against that client and holds 33 flags, 32 of them enabled, and the solver builds its embedded
+  builtin definitions with methods. The `@lune` typedef alias follows the runtime.
+- **The tools are refreshed**: pesde 0.7.6 from 0.7.4 and lefthook 2.2.4 from 2.2.2. Rojo, luau-lsp,
+  selene and stylua were checked and are already the latest stable releases, and so are the workflow
+  actions.
+
+### Evidence
+
+- 233 specs pass and 332 of 332 mutants are killed on LuneBlox 0.12.2.
+- The type check is clean, the pesde package carries all 80 files of `src/` and nothing of `demo/`,
+  `tests/` or `scripts/`, and the version, strict, file-size, English, format and lint gates pass.
+
 ## 0.23.2 - 2026-11-26
 
 Vertical tab labels wrap at their configured text size, without shrinking the font or touch target.
