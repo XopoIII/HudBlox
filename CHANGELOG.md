@@ -3,6 +3,32 @@
 Every release is listed here, newest first. The format follows Keep a Changelog, and versions follow
 semantic versioning.
 
+## 0.23.4 - 2026-11-30
+
+A maintenance release. The kit, its API and its measured numbers are those of 0.23.3.
+
+### Changed
+
+- **Specs run on LuneBlox 0.12.3**, from 0.12.2. It carries upstream Lune 0.11.2's datatype fixes:
+  `Vector2int16` and `Vector3int16` wrap their arithmetic and raise Roblox's divide-by-zero error
+  instead of panicking; `BrickColor` returns Medium stone grey for unknown names and numbers, keeps
+  the number of colors that share a name and takes zero-based palette indices; `CFrame.lookAt`,
+  `lookAlong` and `new(pos, lookAt)` no longer produce NaN when looking straight up or down, and
+  `fromAxisAngle` normalizes its axis; `NumberSequence.new` and `ColorSequence.new` validate their
+  keypoints; `PhysicalProperties.new` clamps its components to Roblox's ranges; `Color3` gains
+  `GetLuminance`, `GetContrastRatio` and `GetContrastingColor`; instance reference properties accept
+  nil; and creating and destroying instances from several threads no longer races. The `@lune`
+  typedef alias follows the runtime.
+- **Every other tool and workflow action was checked and is already the latest stable release**:
+  rojo 7.7.1, luau-lsp 1.70.1, selene 0.32.0, stylua 2.6.0, lefthook 2.2.4, pesde 0.7.6,
+  `actions/checkout` 7.0.1 and `CompeyDev/setup-rokit` 0.2.1.
+
+### Evidence
+
+- 233 specs pass and 332 of 332 mutants are killed on LuneBlox 0.12.3.
+- The type check is clean, the pesde package carries all 80 files of `src/` and nothing of `demo/`,
+  `tests/` or `scripts/`, and the strict, file-size, English, format and lint gates pass.
+
 ## 0.23.3 - 2026-11-30
 
 A maintenance release. The kit, its API and its measured numbers are those of 0.23.2.
