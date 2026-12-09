@@ -3,6 +3,24 @@
 Every release is listed here, newest first. The format follows Keep a Changelog, and versions follow
 semantic versioning.
 
+## 0.23.5 - 2026-12-09
+
+Sheet dialogs clear Roblox's top-bar capsules by `Measure.GAP` and give their content breathing room below the header divider.
+
+### Fixed
+
+- Sheet headers start `Measure.GAP` (8 px) past `SafeArea.topbarFreeX` whenever platform capsules share the line (`DialogGeometry.sheetHeaderLeft`), matching `TopBar` instead of touching the system capsule edge.
+- Sheet dividers sit `DialogGeometry.SHEET_DIVIDER_GAP` (4 px) below the 44 px top-line capsules (`DialogGeometry.sheetDividerY`), and sheet bodies begin `DialogGeometry.ROW_GAP` (8 px) below the 1 px divider (`DialogGeometry.sheetBodyTop`), matching framed dialogs instead of leaning on the rule.
+
+### Evidence
+
+- 234 specs pass and 336 of 336 mutants are killed on LuneBlox 0.12.3.
+- The type check, demo place build, pesde package check, and the strict, file-size, English, format and lint gates pass.
+
+### Not done
+
+- Rendered sheet header and body spacing across devices remains consumer Studio acceptance work.
+
 ## 0.23.4 - 2026-11-30
 
 A maintenance release. The kit, its API and its measured numbers are those of 0.23.3.

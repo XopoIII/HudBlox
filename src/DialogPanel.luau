@@ -63,7 +63,7 @@ export type Panel = {
 --> sheet.
 function DialogPanel.bodyTop(sheeted: boolean, page: boolean, headerHeight: number?, headerGap: number?): number
 	if sheeted then
-		return Measure.TOP + Measure.HEIGHT + 1
+		return DialogGeometry.sheetBodyTop()
 	end
 	const headH = headerHeight or DialogPanel.HEAD_H
 	const gap = if headH < DialogPanel.HEAD_H then 8 else Native.GAP / 2
@@ -196,8 +196,9 @@ function DialogPanel.new(options: Options): Panel
 			then {
 				top = Measure.TOP,
 				height = Measure.HEIGHT,
-				left = math.max(0, SafeArea.topbarFreeX(gui) / chrome - side),
+				left = DialogGeometry.sheetHeaderLeft(SafeArea.topbarFreeX(gui) / chrome, side),
 				right = reserve,
+				dividerGap = DialogGeometry.SHEET_DIVIDER_GAP,
 			}
 			else nil)
 		const edge = DialogPanel.bodyTop(sheeted, page, headH, headGap)

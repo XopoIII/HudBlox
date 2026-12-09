@@ -184,4 +184,17 @@ Spec.test("short scaled dialogs keep their footer on the screen and honor the ca
 	Spec.equal(DialogGeometry.layout(280, 40, 70, 624, 382).height, 0, "no negative body")
 end)
 
+Spec.test("a sheet header clears Roblox's capsules by Measure.GAP and gives its body air below the divider", function()
+	-- On iPhone 7 landscape, Roblox's capsules end at 120 and the panel's side padding is 14:
+	-- 120 + 8 - 14 = 114 keeps an 8-pixel gap past the capsule (close X lands at 128).
+	Spec.equal(DialogGeometry.sheetHeaderLeft(120, 14), 114, "8 px past Roblox's capsules inside side padding")
+	Spec.equal(DialogGeometry.sheetHeaderLeft(8, 20), 0, "never negative when side padding already clears")
+	Spec.equal(DialogGeometry.sheetHeaderLeft(0, 14), 0, "no extra step when no capsules share the line")
+	Spec.equal(DialogGeometry.sheetHeaderLeft(0, 0), 0, "no extra step with zero side padding either")
+	Spec.equal(DialogGeometry.sheetHeaderLeft(-10, 14), 0, "negative free span stays flush")
+	Spec.equal(DialogGeometry.SHEET_DIVIDER_GAP, 4, "4 px below the 44 px top-line capsules")
+	Spec.equal(DialogGeometry.sheetDividerY(), 60, "divider at y = 60, clear of capsules ending at 56")
+	Spec.equal(DialogGeometry.sheetBodyTop(), 69, "8 px air below the 1 px divider at y = 60")
+end)
+
 return {}

@@ -23,6 +23,8 @@ export type Line = {
 	left: number,
 	--- The room kept at its right for the game's own corner.
 	right: number,
+	--- Optional air between the sheet's header row and its divider.
+	dividerGap: number?,
 }
 
 export type Header = {
@@ -95,10 +97,9 @@ function DialogHeader.mount(
 		const place = close.Position
 		const y = if line then math.max(0, (height - hit) // 2) else framedTop
 		close.Position = UDim2.new(place.X.Scale, place.X.Offset, 0, y)
-		-- A sheet's line is the platform's own: its divider hugs it as the menu's does. A framed
-		-- header may ask for air between its content and the divider, so the header's ink sits
-		-- between two equal margins instead of leaning on the line.
-		divider.Position = UDim2.fromOffset(-air, top + height + if line then 0 else framedGap)
+		-- A sheet's line shares the platform's row; an optional dividerGap keeps the rule clear of the
+		-- top-line capsules. A framed header uses framedGap between its content and the divider.
+		divider.Position = UDim2.fromOffset(-air, top + height + if line then (line.dividerGap or 0) else framedGap)
 		divider.Size = UDim2.new(1, air * 2, 0, 1)
 	end
 
