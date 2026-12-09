@@ -40,6 +40,8 @@ DialogGeometry.STRIP_CLEAR_MIN = 440
 DialogGeometry.TOP_ROW_BOTTOM = Measure.TOP + Measure.HEIGHT
 --- Air between that row and a panel.
 DialogGeometry.ROW_GAP = 8
+--- Air between a sheet's top-line controls and its divider.
+DialogGeometry.SHEET_DIVIDER_GAP = 4
 
 --- What a game keeps at the bottom of the screen.
 export type Bottom = {
@@ -169,6 +171,28 @@ function DialogGeometry.page(width: number, height: number, scale: number): Fram
 		clearsBottom = true,
 		tight = true,
 	}
+end
+
+--> Where a sheet's header ink begins inside the panel's side padding: `Measure.GAP` past Roblox's own
+--> capsules whenever any share the line, matching `Layout.leftStart`, and flush with the panel's
+--> side padding when none do.
+function DialogGeometry.sheetHeaderLeft(free: number, side: number): number
+	if free <= 0 then
+		return 0
+	end
+	return math.max(0, free + Measure.GAP - side)
+end
+
+--> Where a sheet's horizontal divider sits, in the panel's points: below the top-line capsules with
+--> `SHEET_DIVIDER_GAP` of clearance so the rule never cuts across their bottom edges.
+function DialogGeometry.sheetDividerY(): number
+	return DialogGeometry.TOP_ROW_BOTTOM + DialogGeometry.SHEET_DIVIDER_GAP
+end
+
+--> Where a sheet's body begins, in the panel's points: `ROW_GAP` below its divider so content never
+--> leans on the rule, matching framed dialogs.
+function DialogGeometry.sheetBodyTop(): number
+	return DialogGeometry.sheetDividerY() + 1 + DialogGeometry.ROW_GAP
 end
 
 return DialogGeometry

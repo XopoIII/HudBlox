@@ -267,6 +267,30 @@ const MUTANTS: { { file: string, from: string, to: string, breaks: string } } = 
 		to = "headerGap = defaultGap,",
 		breaks = "air between the header and its divider",
 	},
+	{
+		file = "src/DialogGeometry.luau",
+		from = "return math.max(0, free + Measure.GAP - side)",
+		to = "return math.max(0, free - side)",
+		breaks = "a sheet header keeps Roblox's own gap past Roblox's capsules",
+	},
+	{
+		file = "src/DialogGeometry.luau",
+		from = "if free <= 0 then\n\t\treturn 0\n\tend",
+		to = "if free < 0 then\n\t\treturn 0\n\tend",
+		breaks = "no extra gap is added when no platform capsule shares the sheet line",
+	},
+	{
+		file = "src/DialogGeometry.luau",
+		from = "DialogGeometry.SHEET_DIVIDER_GAP = 4",
+		to = "DialogGeometry.SHEET_DIVIDER_GAP = 0",
+		breaks = "a sheet divider stays clear of the top-line capsules",
+	},
+	{
+		file = "src/DialogGeometry.luau",
+		from = "return DialogGeometry.sheetDividerY() + 1 + DialogGeometry.ROW_GAP",
+		to = "return DialogGeometry.sheetDividerY() + 1",
+		breaks = "a sheet body keeps breathing room below its divider",
+	},
 }
 
 return MUTANTS
