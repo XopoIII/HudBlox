@@ -3,6 +3,34 @@
 Every release is listed here, newest first. The format follows Keep a Changelog, and versions follow
 semantic versioning.
 
+## 0.23.6 - 2026-12-10
+
+Native icon buttons stay circular when a dialog sizes them.
+
+### Fixed
+
+- `Native.iconButton` gives its `UICorner` a `UDim.new(0.5, 0)` radius instead of the fixed
+  `Native.ICON_BUTTON // 2` (18 px). `DialogHeader` sizes the close from the default 36 × 36 plate
+  to the 44 × 44 hit target; Roblox calculates a `UICorner` scale on the plate's shorter side, so
+  the close stays a circle at 22 px there and keeps its 18 px circle at the default size. Position,
+  hit target, glyph, selection ring and every non-icon shape are unchanged.
+- The demo entry waits for its sibling `Ui` module before requiring it
+  (`demo/Demo.client.luau`). StarterPlayerScripts can run the LocalScript before that ModuleScript
+  is present. This is a demo-place change only; the package is unchanged by it.
+
+### Evidence
+
+- 234 specs pass and 336 of 336 mutants are killed on LuneBlox 0.12.3.
+- The type check, demo place build, pesde package check, and the strict, file-size, English, format
+  and lint gates pass.
+- The built [demo](demo/README.md#check-the-resized-close) started cleanly in Studio. Its default
+  36 × 36 icon read an 18 px radius and the 44 × 44 close read 22 px. A native press closed the
+  modal on desktop and iPhone 7 landscape emulation, with no console warnings or errors.
+
+### Not done
+
+- The Studio demo used emulated phone input; physical-device input was not tested.
+
 ## 0.23.5 - 2026-12-09
 
 Sheet dialogs clear Roblox's top-bar capsules by `Measure.GAP` and give their content breathing room below the header divider.

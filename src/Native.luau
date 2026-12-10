@@ -54,9 +54,9 @@ export type TextOptions = {
 	align: Enum.TextXAlignment?,
 }
 
-const function corner(parent: Instance, radius: number)
+const function corner(parent: Instance, radius: UDim)
 	const round = Instance.new("UICorner")
-	round.CornerRadius = UDim.new(0, radius)
+	round.CornerRadius = radius
 	round.Parent = parent
 end
 
@@ -95,7 +95,7 @@ function Native.button(parent: Instance, text: string, kind: Kind?): TextButton
 	button.TextColor3 = Native.TEXT
 	button.Text = text
 	button.Size = UDim2.new(1, 0, 0, Native.BUTTON_H)
-	corner(button, Native.BUTTON_CORNER)
+	corner(button, UDim.new(0, Native.BUTTON_CORNER))
 	button.Parent = parent
 	return button
 end
@@ -115,7 +115,9 @@ function Native.iconButton(parent: Instance, glyph: string, ring: GuiObject?): T
 	button.Text = glyph
 	button.Size = UDim2.fromOffset(Native.ICON_BUTTON, Native.ICON_BUTTON)
 	button.SelectionImageObject = ring or Ring.round()
-	corner(button, Native.ICON_BUTTON // 2)
+	-- Half the shorter side, as a scale: a dialog grows the plate to its 44 px hit target, and the
+	-- corner follows the plate instead of keeping the 36 px plate's fixed 18 px radius.
+	corner(button, UDim.new(0.5, 0))
 	button.Parent = parent
 	return button
 end
