@@ -14,6 +14,8 @@ const ReplicatedStorage = game:GetService("ReplicatedStorage")
 const HudBlox = require(ReplicatedStorage:WaitForChild("HudBlox"))
 
 const playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
+-- The sibling module can arrive a moment after this script; the require stays typed by its path.
+script.Parent:WaitForChild("Ui")
 const mountUi = require(script.Parent.Ui)
 const disposeUi = mountUi(playerGui)
 script.Destroying:Connect(disposeUi)

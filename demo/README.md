@@ -29,6 +29,36 @@ Then either:
 For a phone or a tablet, use Studio's device emulator, or publish the built place to a test
 experience and join it from the device.
 
+## Check the resized close
+
+`Native.iconButton` builds a 36 × 36 plate and `DialogHeader` resizes it to the 44 px hit target.
+Its corner is a `UICorner` scale, so it is a circle at both sizes. After `sh scripts/build-demo.sh`,
+open `build/demo.rbxl`, press Play, open the Bag dialog and run this in the Command Bar with its
+context set to Client:
+
+```lua
+local Players = game:GetService("Players")
+local HudBlox = require(game:GetService("ReplicatedStorage").HudBlox)
+local half = UDim.new(0.5, 0)
+
+local close = Players.LocalPlayer.PlayerGui.Bag.Panel.Header.Close
+assert(close.Size == UDim2.fromOffset(44, 44), "expected a 44 × 44 close")
+assert(close.UICorner.CornerRadius == half, "the resized close must use a relative half radius")
+
+local host = Instance.new("Frame")
+host.BackgroundTransparency = 1
+host.Size = UDim2.fromOffset(36, 36)
+host.Parent = Players.LocalPlayer.PlayerGui
+local default = HudBlox.Native.iconButton(host, "x")
+assert(default.Size == UDim2.fromOffset(36, 36), "expected a 36 × 36 default icon")
+assert(default.UICorner.CornerRadius == half, "the default icon must use a relative half radius")
+host:Destroy()
+print("round icons: dialog close 44 × 44 and default 36 × 36, UICorner scale 0.5")
+```
+
+Both plates are circles: a 22 px radius at 44 and an 18 px radius at 36. This is the drawn check
+the specs cannot take: they do not render an Instance.
+
 ## What it shows
 
 | Look at | By | The kit's part |
