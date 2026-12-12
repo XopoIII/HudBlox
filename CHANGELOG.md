@@ -3,6 +3,35 @@
 Every release is listed here, newest first. The format follows Keep a Changelog, and versions follow
 semantic versioning.
 
+## 0.24.0 - 2026-12-12
+
+A first-frame surface for an early loader.
+
+### Added
+
+- `First.mount(parent, options)` builds a safe-area `ScreenGui` with one full-bleed poster `Frame`
+  and a lower-right version `TextLabel`; it requires only `SafeArea` (and `Layout`/`Measure`), not
+  `Host`, `Theme`, `Dialog` or `Native`, so a game can package this module with those two and mount
+  it before the rest of its HUD. The host paints the poster and passes the version string; an empty
+  version hides the slot. `First.versionSlot(width, height)` is the pure lower-right placement rule
+  (96 x 18 at the 16 px edge margin, clamped at the screen edge). The README has the section and the
+  complete consumer uses the API.
+
+### Evidence
+
+- 238 specs pass and 339 of 339 mutants are killed on LuneBlox 0.12.3.
+- Selene, StyLua, the strict, file-size and English gates, and the type check under both solvers pass.
+- The pesde package check and the demo build are run on the merged release commit; this entry is
+  updated with their result before the tag.
+- The module was not run in a game or a Studio place in this change; it is type-checked and its pure
+  placement is spec-proven only.
+
+### Not done
+
+- No early loader is packaged here: a game still decides how `First`, `SafeArea`, `Layout` and
+  `Measure` reach `ReplicatedFirst`.
+- The rendered version slot's contrast and the poster composition were not looked at in Studio.
+
 ## 0.23.6 - 2026-12-10
 
 Native icon buttons stay circular when a dialog sizes them.

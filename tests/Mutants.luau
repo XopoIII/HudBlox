@@ -268,6 +268,7 @@ const MUTANTS: { Mutant } = {
 -- The dialog's geometry, the gamepad's focus and the backpack keep theirs in files of their own.
 const MORE: { { Mutant } } = {
 	require("./slips/Dialog"),
+	require("./slips/First"),
 	require("./slips/Focus"),
 	require("./slips/BackpackOrder"),
 	require("./slips/BackpackOrderMoves"),

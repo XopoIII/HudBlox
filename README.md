@@ -9,7 +9,7 @@ leave room: never under a notch, never under Roblox's buttons, never under the t
 sizes were not designed: they were read off a live client's top bar, and the kit was built and used
 in a live game before it became a package.
 
-> **0.23.6.** The placement arithmetic, the backpack's order and taps and a gamepad's "in
+> **0.24.0.** The placement arithmetic, the backpack's order and taps and a gamepad's "in
 > the hands" button are proven by specs that run on every push, and each of 336 small slips in them
 > makes the suite fail (`tests/Mutate.luau`). Most modules that build Instances cannot run off
 > Roblox, so the suite does not run them; they are checked against the Roblox API by the type gate,
@@ -31,8 +31,9 @@ in a live game before it became a package.
 > `Ring.round` named by a game, `World` (a plate in the world), and whatever else of
 > `tests/consumer/` a game of your own uses differently. New in 0.10.0 and not yet run in a game: the gamepad's "in the hands" button in
 > the inventory. New in 0.16.0 and not yet run in a game: Reduce Motion's effects, and
-> `rightReserve`, whose width has not been measured yet. The demo place (`demo/`) has been built
-> and read back, and run by nobody. Try a new release in a test place first.
+> `rightReserve`, whose width has not been measured yet. New in 0.24.0 and not yet run in a game:
+> `First`, the early poster surface. The demo place (`demo/`) has been built and read back, and run
+> by nobody. Try a new release in a test place first.
 
 ## Native UI slots and lifecycle (0.15.0)
 
@@ -107,7 +108,7 @@ or pin it exactly in `pesde.toml`:
 
 ```toml
 [dependencies]
-HudBlox = { name = "xopoiii/hudblox", version = "=0.23.6", target = "roblox" }
+HudBlox = { name = "xopoiii/hudblox", version = "=0.24.0", target = "roblox" }
 ```
 
 HudBlox runs on the client. It has no dependencies.
@@ -208,6 +209,28 @@ line — as `rightReserve`, and the right row ends that much further from the ed
 is only there sometimes calls `row.rightReserve(width)` and `row.rightReserve(0)` as it comes and
 goes. The kit does not read the player's character or its health; the number is the game's, like a
 theme.
+
+### First: a first-frame surface
+
+`First.mount(parent: Instance, options: { name: string, color: Color3?, transparency: number?,
+version: string?, versionColor: Color3?, versionSize: number? }): Handle`
+
+A minimal safe-area `ScreenGui` for an early loader: one full-bleed `frame` the host paints its poster
+in, and a version `TextLabel` in the lower-right corner. It requires only `SafeArea` (and through it
+`Layout`/`Measure`) — no `Host`, `Theme`, `Dialog` or `Native` — so a game can package this module
+with those two and mount it before the rest of its HUD. The host owns the poster content and the
+version string; an empty version hides the slot.
+
+| `Handle` | |
+| --- | --- |
+| `gui: ScreenGui` | The safe-area screen. |
+| `frame: Frame` | The full-bleed poster surface. |
+| `version: TextLabel` | The lower-right version slot. |
+| `setVersion(text: string)` | Sets the slot and hides it for an empty string. |
+| `destroy()` | Stops the resize binding and destroys the screen. |
+
+`First.versionSlot(width, height): { x, y, width, height }` is the pure placement rule: a
+96 x 18 label at Roblox's 16 px edge margin, clamped at the screen's edge.
 
 ### Pill: a capsule
 
@@ -531,7 +554,7 @@ have no verified enabled getter: restoration is best-effort Enable, **not** an e
 snapshot. Native discovery/signals and real device movement still require Roblox testing; plain
 protocol specs and type checks do not prove them.
 
-Install `=0.23.6` only after verifying its published package. The following is also type-checked
+Install `=0.24.0` only after verifying its published package. The following is also type-checked
 in the consumer fixture:
 
 ```luau

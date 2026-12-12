@@ -2,6 +2,14 @@
 --- Complete additive public UI API consumer; checked under both solvers, not engine execution.
 const Hud = require("@hudblox")
 const function mount(parent: Instance)
+	const first: Hud.FirstHandle = Hud.First.mount(parent, {
+		name = "Splash",
+		color = Color3.fromRGB(20, 20, 24),
+		version = "v1",
+	})
+	Hud.Native.text(first.frame, "Fish a Little", 40, { align = Enum.TextXAlignment.Center })
+	first.setVersion("v2")
+	first.destroy()
 	const dialog: Hud.DialogHandle =
 		Hud.Dialog.new(parent, "Slots", "", 620, 600, { minimumHit = 44, scale = 1, onClose = function() end })
 	const column = Hud.DialogColumn.mount(dialog.body)
