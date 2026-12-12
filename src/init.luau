@@ -22,6 +22,7 @@ const Dialog = require("@self/Dialog")
 const DialogColumn = require("@self/DialogColumn")
 const DialogGeometry = require("@self/DialogGeometry")
 const DialogSkin = require("@self/DialogSkin")
+const First = require("@self/First")
 const Flight = require("@self/Flight")
 const FlightPath = require("@self/FlightPath")
 const Focus = require("@self/Focus")
@@ -113,6 +114,9 @@ export type BackpackOrder = Backpack.Order
 export type BackpackPlace = Backpack.Place
 export type BackpackHands = Backpack.Hands
 
+export type FirstOptions = First.Options
+export type FirstHandle = First.FirstHandle
+export type FirstSlot = First.Slot
 export type SurfaceOptions = Surface.Options
 export type SurfaceRowOptions = Surface.RowOptions
 export type ProgressOptions = Progress.Options
@@ -134,6 +138,8 @@ return {
 	Pointer = Pointer,
 	--- A plate in the world: a BillboardGui over a part, its face drawn by the kit.
 	World = World,
+	--- A first-frame surface for an early loader: a safe-area screen, one poster frame and a version slot.
+	First = First,
 	--- The top line: the right row and the left buttons.
 	TopBar = TopBar,
 	--- A capsule on its own.
