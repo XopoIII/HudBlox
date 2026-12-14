@@ -15,7 +15,8 @@ const Paint = {}
 
 export type State = {
 	order: Order.Order,
-	byId: { [string]: Items.Item },
+	--- The things there are now, by id; an id removed from it has no entry.
+	byId: { [string]: Items.Item? },
 	gridSlots: { [string]: Slot.Slot },
 	bar: Bar.Bar,
 	grid: Grid.Grid,
@@ -111,12 +112,14 @@ function Paint.all(state: State)
 	const now = state.clock()
 	local kept = 0
 	for id, item in byId do
-		kept += if item.counted then 1 else 0
-		const slot = Paint.slotOf(state, id)
-		if slot then
-			slot.setHeld(item.tool == inHand)
-			slot.setPicked(state.open and state.picked == id)
-			slot.setRest(Rest.of(state.rests, id, now))
+		if item then
+			kept += if item.counted then 1 else 0
+			const slot = Paint.slotOf(state, id)
+			if slot then
+				slot.setHeld(item.tool == inHand)
+				slot.setPicked(state.open and state.picked == id)
+				slot.setRest(Rest.of(state.rests, id, now))
+			end
 		end
 	end
 	state.grid.setCount(kept, #order.grid)

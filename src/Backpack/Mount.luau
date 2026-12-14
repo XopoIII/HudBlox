@@ -50,6 +50,8 @@ function Mount.mount(player: Player, config: Config): Handle
 	local watch: Items.Watch? = nil
 	const grid = Grid.new(gui, Bar.BOTTOM + Bar.HEIGHT + 4, config.text, config.filters or {})
 	local state: Paint.State
+	-- The same map as `state.byId`, named for writes: a nil check would narrow the map where `state` is handed on whole.
+	const byId: { [string]: Items.Item? } = {}
 	local render: () -> ()
 	local bar: Bar.Bar
 	local pad: Pad.Pad
@@ -124,7 +126,7 @@ function Mount.mount(player: Player, config: Config): Handle
 
 	state = {
 		order = Order.new(10, config.pinned),
-		byId = {},
+		byId = byId,
 		gridSlots = {},
 		bar = bar,
 		grid = grid,
@@ -226,17 +228,18 @@ function Mount.mount(player: Player, config: Config): Handle
 	watch = Items.watch(player, config.describe, {
 		added = function(item: Items.Item)
 			const had = state.byId[item.id]
-			state.byId[item.id] = item
+			byId[item.id] = item
 			if not had then
 				Order.add(state.order, item.id, item.fresh)
 			end
 			render()
 		end,
 		removed = function(item: Items.Item)
-			if state.byId[item.id] ~= item then
+			const known = state.byId[item.id]
+			if known ~= item then
 				return
 			end
-			state.byId[item.id] = nil
+			byId[item.id] = nil
 			Order.remove(state.order, item.id)
 			if moves.picked == item.id then
 				Moves.clear(moves)
@@ -285,7 +288,7 @@ function Mount.mount(player: Player, config: Config): Handle
 		end,
 		rest = function(tool: Tool, seconds: number)
 			for id, item in state.byId do
-				if item.tool == tool then
+				if item and item.tool == tool then
 					Rest.start(state.rests, id, seconds, state.clock())
 					render()
 				end
