@@ -50,9 +50,9 @@ export type Watch = {
 }
 
 --> The id of the item that is `tool`; nil for no Tool, or one that is nobody's.
-function Items.idOf(byId: { [string]: Item }, tool: Tool?): string?
+function Items.idOf(byId: { [string]: Item? }, tool: Tool?): string?
 	for id, item in byId do
-		if item.tool == tool then
+		if item and item.tool == tool then
 			return id
 		end
 	end

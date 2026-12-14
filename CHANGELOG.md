@@ -3,6 +3,32 @@
 Every release is listed here, newest first. The format follows Keep a Changelog, and versions follow
 semantic versioning.
 
+## 0.24.1 - 2026-12-14
+
+A maintenance release. The kit, its API and its measured numbers are those of 0.24.0.
+
+### Changed
+
+- **The tools are refreshed to their latest stable releases**: LuneBlox 0.15.1 from 0.12.3,
+  luau-lsp 1.71.0 from 1.70.1, selene 0.33.0 from 0.32.0, StyLua 2.7.0 from 2.6.0 and lefthook
+  2.3.2 from 2.2.4. Rojo 7.7.1, pesde 0.7.6 and the workflow actions (`actions/checkout` 7.0.1 and
+  `CompeyDev/setup-rokit` 0.2.1) were checked and are already the latest stable releases. The
+  `@lune` typedef alias follows the runtime.
+- The backpack's map of things by id is typed with absent entries (`Paint.State.byId` is
+  `{ [string]: Items.Item? }`), since an id leaves it when its Tool does, and every reader checks
+  for one. luau-lsp 1.71.0 rejects a nil written into a non-optional indexer.
+
+### Evidence
+
+- 238 specs pass and 339 of 339 mutants are killed on LuneBlox 0.15.1.
+- The type check under both solvers, the demo place build, the pesde package check, and the strict,
+  file-size, English, format and lint gates pass.
+
+### Not done
+
+- Nothing was run in a game or a Studio place; no code that builds Instances changed in this
+  release.
+
 ## 0.24.0 - 2026-12-12
 
 A first-frame surface for an early loader.
