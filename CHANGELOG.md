@@ -3,6 +3,29 @@
 Every release is listed here, newest first. The format follows Keep a Changelog, and versions follow
 semantic versioning.
 
+## 0.24.2 - 2026-12-17
+
+A type-check fix for Studio 0.751's new Luau type solver. The kit, its API and its measured numbers
+are those of 0.24.1.
+
+### Fixed
+
+- `TouchClearance.follow` returns its no-op cleanup when `Players.LocalPlayer` is absent instead of
+  waiting for `PlayerGui` on a nil player. The new API types mark `LocalPlayer` as `Player?`, so the
+  old direct call produced new-solver warnings. On a client with a `LocalPlayer` the behavior is
+  unchanged.
+
+### Evidence
+
+- 238 specs pass and 339 of 339 mutants are killed on LuneBlox 0.15.1.
+- The type check under both solvers, the demo place build, the pesde package check, and the strict,
+  file-size, English, format and lint gates pass.
+
+### Not done
+
+- Nothing was run in a game or a Studio place; no code that builds Instances changed in this
+  release.
+
 ## 0.24.1 - 2026-12-14
 
 A maintenance release. The kit, its API and its measured numbers are those of 0.24.0.
