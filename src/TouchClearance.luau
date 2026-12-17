@@ -62,6 +62,9 @@ function TouchClearance.follow(changed: () -> ()): () -> ()
 		end
 	end
 	const player = game:GetService("Players").LocalPlayer
+	if not player then
+		return function() end
+	end
 	const playerGui = player:WaitForChild("PlayerGui")
 	table.insert(connections, playerGui.DescendantAdded:Connect(watch))
 	for _, piece in playerGui:GetDescendants() do
