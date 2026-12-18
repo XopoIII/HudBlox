@@ -81,6 +81,7 @@ const tabOptions: HudBlox.TabsOptions = {
 	text = HudBlox.TabFit.TEXT,
 	bumpers = true,
 	vertical = false,
+	page = gui,
 }
 const _railSplit: HudBlox.TabRailSplit = HudBlox.TabFit.rail(420, HudBlox.TabFit.RAIL_WIDTH, HudBlox.TabFit.GAP, false)
 const _shortestTab: number = HudBlox.TabFit.SHORTEST

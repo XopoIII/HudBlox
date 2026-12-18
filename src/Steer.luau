@@ -21,11 +21,12 @@ const WAYS: { { way: Way, dx: number, dy: number } } = {
 	{ way = "right", dx = 1, dy = 0 },
 }
 
---> Whether `object` is drawn in the panel `root`: it and everything between them visible.
+--> Whether `object` is drawn and interactable in the panel `root`: it and everything between them
+--> visible and interactable.
 function Steer.shown(object: GuiObject, root: GuiBase2d): boolean
 	local at: Instance? = object
 	while at and at ~= root do
-		if at:IsA("GuiObject") and not at.Visible then
+		if at:IsA("GuiObject") and (not at.Visible or not at.Interactable) then
 			return false
 		end
 		at = at.Parent
