@@ -119,7 +119,8 @@ function PadGlyph.cap(parent: GuiObject, code: Enum.KeyCode, size: number): Fram
 		end
 	end
 	show()
-	PadInput.onChange(show)
+	const stop = PadInput.onChange(show)
+	cap.Destroying:Connect(stop)
 	cap.Parent = parent
 	return cap
 end

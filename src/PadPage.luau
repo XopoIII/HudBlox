@@ -15,11 +15,12 @@ const PadPage = {}
 --- How long a page is given to be drawn before the ring is put on it, in seconds.
 PadPage.SETTLE = 0.15
 
--- Whether `object` is drawn inside `root`: it and everything between them visible.
+-- Whether `object` is drawn and interactable inside `root`: it and everything between them visible
+-- and interactable.
 const function shown(object: GuiObject, root: Instance): boolean
 	local at: Instance? = object
 	while at and at ~= root do
-		if at:IsA("GuiObject") and not at.Visible then
+		if at:IsA("GuiObject") and (not at.Visible or not at.Interactable) then
 			return false
 		end
 		at = at.Parent
@@ -93,10 +94,20 @@ function PadPage.tile(frame: GuiObject, keys: { Key }): TextButton
 	whole.Size = UDim2.fromScale(1, 1)
 	whole.ZIndex = 0
 	whole.Parent = frame
-	const hints: { Frame } = {}
+	const hints: { { frame: Frame, button: GuiButton } } = {}
+	const connections: { RBXScriptConnection } = {}
+	local focused = false
+	const function live(button: GuiButton): boolean
+		return button.Visible and button.Interactable
+	end
+	const function syncHints()
+		for _, item in hints do
+			item.frame.Visible = focused and live(item.button)
+		end
+	end
 	for _, entry in keys do
 		entry.button.Selectable = false
-		-- the key's picture on the button, there only while the ring is on the tile
+		-- the key's picture on the button, there only while the ring is on the tile and it is live
 		const hint = Instance.new("Frame")
 		hint.Name = "PadHint"
 		hint.BackgroundTransparency = 1
@@ -105,11 +116,13 @@ function PadPage.tile(frame: GuiObject, keys: { Key }): TextButton
 		hint.Visible = false
 		hint.Parent = entry.button
 		PadGlyph.corner(hint, entry.key, PadPage.CAP)
-		table.insert(hints, hint)
+		table.insert(hints, { frame = hint, button = entry.button })
+		table.insert(connections, entry.button:GetPropertyChangedSignal("Visible"):Connect(syncHints))
+		table.insert(connections, entry.button:GetPropertyChangedSignal("Interactable"):Connect(syncHints))
 	end
 	const function press(key: Enum.KeyCode): boolean
 		for _, entry in keys do
-			if entry.key == key and entry.button.Visible then
+			if entry.key == key and live(entry.button) then
 				entry.press()
 				return true
 			end
@@ -131,24 +144,30 @@ function PadPage.tile(frame: GuiObject, keys: { Key }): TextButton
 			table.insert(others, entry.key)
 		end
 	end
-	whole.SelectionGained:Connect(function()
-		for _, hint in hints do
-			hint.Visible = true
+	const function release()
+		focused = false
+		syncHints()
+		if bound == whole then
+			bound = nil
+			game:GetService("ContextActionService"):UnbindAction(PadPage.ACTION)
 		end
+	end
+	whole.SelectionGained:Connect(function()
+		focused = true
+		syncHints()
 		if #others > 0 then
 			bound = whole
 			game:GetService("ContextActionService")
 				:BindActionAtPriority(PadPage.ACTION, act, false, Focus.PRIORITY - 1, table.unpack(others))
 		end
 	end)
-	whole.SelectionLost:Connect(function()
-		for _, hint in hints do
-			hint.Visible = false
+	whole.SelectionLost:Connect(release)
+	whole.Destroying:Connect(function()
+		release()
+		for _, connection in connections do
+			connection:Disconnect()
 		end
-		if bound == whole then
-			bound = nil
-			game:GetService("ContextActionService"):UnbindAction(PadPage.ACTION)
-		end
+		table.clear(connections)
 	end)
 	return whole
 end

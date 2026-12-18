@@ -107,6 +107,8 @@ export type Options = {
 	--- row; the rail takes its parent's height and divides it through `TabFit.height`. Vertical
 	--- labels wrap at their configured text size; horizontal labels remain single-line.
 	vertical: boolean?,
+	--- Where a bumper turn puts the focus ring; `parent` when left out.
+	page: Instance?,
 	--- A tab's height, widest width, the gap between two and the size of its word; `TabFit`'s
 	--- when left out.
 	height: number?,
@@ -260,7 +262,7 @@ function Tabs.mount(parent: Instance, entries: { Entry }, options: Options?): Ha
 			end
 			pick(entries[TabFit.step(#entries, place, by * ahead)].key)
 			-- the ring to the new page's first control, once it is drawn
-			PadPage.ring(parent, frame)
+			PadPage.ring((options and options.page) or parent, frame)
 		end
 		-- the bumpers turn the tabs, so the ring does not stop on them on its way to the page
 		for _, button in buttons do

@@ -159,6 +159,18 @@ const MUTANTS: { { file: string, from: string, to: string, breaks: string } } = 
 		to = "const top = stack.entries[1]\n\treturn top ~= nil",
 		breaks = "the scope on top is the newest, not the oldest",
 	},
+	{
+		file = "src/Steer.luau",
+		from = 'if at:IsA("GuiObject") and (not at.Visible or not at.Interactable) then',
+		to = 'if at:IsA("GuiObject") and not at.Visible then',
+		breaks = "non-interactable controls and ancestors are skipped by focus",
+	},
+	{
+		file = "src/Steer.luau",
+		from = 'if at:IsA("GuiObject") and (not at.Visible or not at.Interactable) then',
+		to = 'if at:IsA("GuiObject") and not at.Interactable then',
+		breaks = "hidden controls and ancestors are skipped by focus",
+	},
 }
 
 return MUTANTS

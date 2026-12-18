@@ -167,7 +167,14 @@ function PadChord.bind(chords: { Chord }): Handle
 		end
 		const entry = PadChord.find(chords, held, key)
 		if entry then
+			-- Release our prompt hold before press() so a dialog opened by press() captures the
+			-- game's real ProximityPromptService.Enabled; re-hold if no panel opened.
+			const bumper = held
+			hold(nil)
 			entry.press()
+			if not Focus.open() and bumper then
+				hold(bumper)
+			end
 		end
 		-- a chord held is the face buttons' and the D-pad's: nothing else hears them meanwhile
 		return Enum.ContextActionResult.Sink

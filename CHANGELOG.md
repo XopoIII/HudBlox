@@ -3,6 +3,44 @@
 Every release is listed here, newest first. The format follows Keep a Changelog, and versions follow
 semantic versioning.
 
+## 0.24.3 - 2026-12-18
+
+Gamepad focus, chords, glyphs and vertical-rail tab turns behave cleanly across dynamic UI and
+non-interactable containers.
+
+### Added
+
+- **`Tabs.Options.page` (`Instance?`)**: names the container a bumper turn hands to `PadPage.ring`
+  (`parent` when left out), so a vertical tab rail mounted inside its own `ScrollingFrame` moves
+  gamepad focus onto the adjacent page instead of searching the rail.
+
+### Fixed
+
+- **`PadChord` prompt-hold race**: a chord now releases its `ProximityPromptService` hold before
+  invoking `entry.press()` and re-acquires it only when `press()` did not open a `Focus` scope.
+  Opening a dialog from a bumper chord no longer causes `Focus`'s `PromptHold` to record `false`
+  and leave world prompts permanently disabled after the dialog closes.
+- **`PadGlyph` listener leak**: `PadGlyph.cap` disconnects its `PadInput.onChange` subscription on
+  `cap.Destroying`, preventing retained closures across focus changes and rebuilt pages.
+- **Interactability in `Steer` and `PadPage`**: `Steer.shown` and `PadPage.shown` reject any
+  control or intermediate ancestor with `Interactable == false`, preventing gamepad focus from
+  landing on disabled buttons or masked preparing pages.
+- **`PadPage.tile` lifecycle and live hints**: secondary tile hints and actions honor
+  `button.Interactable` as well as `Visible`, update on property changes, and unbind
+  `PadPage.ACTION` on `whole.Destroying`.
+
+### Evidence
+
+- 239 specs pass (including real LuneBlox `Frame`/`TextButton` regressions for `Steer.shown`) and
+  341 of 341 mutants are killed on LuneBlox 0.15.1.
+- The type check under both solvers, the demo place build, the pesde package check, and the strict,
+  file-size, English, format and lint gates pass.
+
+### Not done
+
+- Instance-level `PadChord`, `PadGlyph`, `PadPage.tile` and `Tabs` bumper wiring are type-checked
+  and verified in the consuming game's Studio pass, not simulated off Roblox.
+
 ## 0.24.2 - 2026-12-17
 
 A type-check fix for Studio 0.751's new Luau type solver. The kit, its API and its measured numbers
