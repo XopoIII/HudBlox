@@ -3,6 +3,28 @@
 Every release is listed here, newest first. The format follows Keep a Changelog, and versions follow
 semantic versioning.
 
+## 0.24.4 - 2026-12-24
+
+`Badge` accepts an optional `most` cap so games can display two-digit counts such as `10..99` and
+`99+` without changing the default `9+` behavior.
+
+### Added
+
+- **`Badge.Options.most` (`number?`) and `Badge.text(count, most?)`**: overrides `Badge.MOST` (`9`)
+  when given a finite number `>= 1` (floored to an integer); falls back to `Badge.MOST` for nil,
+  zero, negative, `NaN`, or infinite caps.
+
+### Evidence
+
+- 240 specs pass and 344 of 344 mutants are killed on LuneBlox.
+- The type check under both solvers, the demo place build, the pesde package check, and the strict,
+  file-size, English, format and lint gates pass.
+
+### Not done
+
+- Instance-level `Badge.pin` rendering with `most = 99` is type-checked here and verified visually
+  in the consuming game's Studio pass.
+
 ## 0.24.3 - 2026-12-18
 
 Gamepad focus, chords, glyphs and vertical-rail tab turns behave cleanly across dynamic UI and
