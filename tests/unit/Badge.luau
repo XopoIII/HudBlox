@@ -39,4 +39,16 @@ Spec.test("the disc is a circle for one character and half a height wider for ea
 	Spec.equal(Badge.width(""), 18, "never narrower than a circle")
 end)
 
+Spec.test("an explicit cap overrides MOST when valid and falls back to MOST otherwise", function()
+	Spec.equal(Badge.text(10, 99), "10", "ten under 99")
+	Spec.equal(Badge.text(99, 99), "99", "ninety-nine whole")
+	Spec.equal(Badge.text(100, 99), "99+", "one hundred caps at 99+")
+	Spec.equal(Badge.text(25, 99.8), "25", "fractional cap floors")
+	Spec.equal(Badge.text(100, 99.8), "99+", "fractional cap floors at overflow")
+	Spec.equal(Badge.text(10, 0), "9+", "zero cap falls back to MOST")
+	Spec.equal(Badge.text(10, -5), "9+", "negative cap falls back to MOST")
+	Spec.equal(Badge.text(10, 0 / 0), "9+", "NaN cap falls back to MOST")
+	Spec.equal(Badge.text(10, math.huge), "9+", "infinite cap falls back to MOST")
+end)
+
 return nil

@@ -9,9 +9,9 @@ leave room: never under a notch, never under Roblox's buttons, never under the t
 sizes were not designed: they were read off a live client's top bar, and the kit was built and used
 in a live game before it became a package.
 
-> **0.24.3.** The placement arithmetic, the backpack's order and taps, `Steer.shown` visibility and
+> **0.24.4.** The placement arithmetic, the backpack's order and taps, `Steer.shown` visibility and
 > interactability checks, and a gamepad's "in the hands" button are proven by specs that run on
-> every push, and each of 341 small slips in them makes the suite fail (`tests/Mutate.luau`). Most modules that build Instances cannot run off
+> every push, and each of 344 small slips in them makes the suite fail (`tests/Mutate.luau`). Most modules that build Instances cannot run off
 > Roblox, so the suite does not run them; they are checked against the Roblox API by the type gate,
 > under both type solvers. Extracted tab text assignments run on real LuneBlox TextButtons; their
 > configured properties are proven, not rendered text fit. The dialog's teardown was proven in a consuming game's cloud suite: the
@@ -108,7 +108,7 @@ or pin it exactly in `pesde.toml`:
 
 ```toml
 [dependencies]
-HudBlox = { name = "xopoiii/hudblox", version = "=0.24.3", target = "roblox" }
+HudBlox = { name = "xopoiii/hudblox", version = "=0.24.4", target = "roblox" }
 ```
 
 HudBlox runs on the client. It has no dependencies.
@@ -276,15 +276,16 @@ type BadgeOptions = {
 	colour: Color3,    -- the disc's colour: the kit owns none
 	ink: Color3?,      -- the digit's colour; the theme's text colour when left out
 	leading: boolean?, -- the upper leading corner, for a button a right-to-left layout mirrored
+	most: number?,     -- largest count written whole before adding "+"; defaults to Badge.MOST (9)
 }
 type BadgeHandle = { set: (count: number?) -> (), frame: Frame }
 ```
 
 A small disc on the button's upper trailing corner, above its icon, like the one Roblox's chat
-button wears. `set(3)` shows "3", `set(12)` shows "9+", and `set(0)` or `set(nil)` hides it. It
+button wears. `set(3)` shows "3", `set(12)` shows "9+" (or "12" when `most = 99`), and `set(0)` or `set(nil)` hides it. It
 shows nothing until it is given a count.
 
-- `Badge.text(count: number?): string?`: what a badge reads for a count, nil for no badge.
+- `Badge.text(count: number?, most: number?): string?`: what a badge reads for a count, nil for no badge.
 - `Badge.width(text: string): number`: the disc's width for that text.
 
 ### Tabs: a strip of tabs
@@ -554,7 +555,7 @@ have no verified enabled getter: restoration is best-effort Enable, **not** an e
 snapshot. Native discovery/signals and real device movement still require Roblox testing; plain
 protocol specs and type checks do not prove them.
 
-Install `=0.24.3` only after verifying its published package. The following is also type-checked
+Install `=0.24.4` only after verifying its published package. The following is also type-checked
 in the consumer fixture:
 
 ```luau

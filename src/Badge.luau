@@ -30,6 +30,8 @@ export type Options = {
 	--- True puts the disc on the upper leading corner instead: the trailing corner of a button a
 	--- right-to-left layout has mirrored.
 	leading: boolean?,
+	--- Largest count written whole before adding "+". Defaults to `Badge.MOST` (9).
+	most: number?,
 }
 
 export type Handle = {
@@ -39,15 +41,24 @@ export type Handle = {
 	frame: Frame,
 }
 
+const function capOf(most: number?): number
+	if not most or most ~= most or most == math.huge or most < 1 then
+		return Badge.MOST
+	end
+	return math.floor(most)
+end
+
 --> What a badge reads for `count`: nil for no badge (nil, not a number, under one), the whole
---> number up to `MOST`, and `MOST` with a plus past it. A fraction counts as the whole below it.
-function Badge.text(count: number?): string?
+--> number up to `most` (defaults to `MOST`), and that cap with a plus past it. A fraction counts
+--> as the whole below it.
+function Badge.text(count: number?, most: number?): string?
 	if not count or count ~= count or count < 1 then
 		return nil
 	end
 	const whole = math.floor(count)
-	if whole > Badge.MOST then
-		return `{Badge.MOST}+`
+	const cap = capOf(most)
+	if whole > cap then
+		return `{cap}+`
 	end
 	return tostring(whole)
 end
@@ -85,8 +96,9 @@ function Badge.pin(button: GuiObject, theme: Theme.Theme, options: Options): Han
 
 	frame.Parent = button
 
+	const cap = options.most
 	const function set(count: number?)
-		const text = Badge.text(count)
+		const text = Badge.text(count, cap)
 		frame.Visible = text ~= nil
 		if text then
 			label.Text = text

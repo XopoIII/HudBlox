@@ -66,8 +66,8 @@ rail.Position = UDim2.new(0, HudBlox.Measure.EDGE, HudBlox.SafeArea.y(gui, 0.5).
 const waiting: HudBlox.BadgeHandle = HudBlox.Badge.pin(rail, theme, { colour = Color3.fromRGB(0, 120, 255) })
 waiting.set(3)
 waiting.set(nil)
-const mirrored: HudBlox.BadgeOptions = { colour = Color3.new(1, 0, 0), ink = Color3.new(1, 1, 1), leading = true }
-HudBlox.Badge.pin(rail, theme, mirrored).frame.Visible = HudBlox.Badge.text(12) == "9+"
+const mirrored: HudBlox.BadgeOptions = { colour = Color3.new(1, 0, 0), leading = true, most = 99 }
+HudBlox.Badge.pin(rail, theme, mirrored).frame.Visible = HudBlox.Badge.text(12, 99) == "12"
 
 -- A strip of tabs, and a count on one of them.
 const tabEntries: { HudBlox.TabsEntry } = { { key = "pets", label = "Pets" }, { key = "eggs", label = "Eggs" } }
