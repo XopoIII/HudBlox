@@ -39,6 +39,18 @@ const MUTANTS = {
 		breaks = "down points down, its own arrow",
 	},
 	{
+		file = "src/PadGlyph.luau",
+		from = 'if PadGlyph.shape(name) == "bumper" then',
+		to = "if false then",
+		breaks = "bumpers and triggers widen past square dimensions",
+	},
+	{
+		file = "src/PadGlyph.luau",
+		from = "return math.round(size * PadGlyph.BUMPER_ASPECT), size",
+		to = "return size, size",
+		breaks = "bumpers use BUMPER_ASPECT for their width",
+	},
+	{
 		file = "src/PadScroll.luau",
 		from = "if top - margin < 0 then",
 		to = "if top < 0 then",

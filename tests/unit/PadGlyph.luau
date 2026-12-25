@@ -27,4 +27,17 @@ Spec.test("a D-pad's way is a disc with its own arrow, each way another", functi
 	Spec.equal(PadGlyph.shape("Thumbstick1"), "face", "a stick")
 end)
 
+Spec.test("bumpers and triggers widen to a pill while face and D-pad caps stay square", function()
+	for _, name in { "ButtonL1", "ButtonR1", "ButtonL2", "ButtonR2" } do
+		const w, h = PadGlyph.dimensions(name, 20)
+		Spec.equal(w, 28, `{name} width`)
+		Spec.equal(h, 20, `{name} height`)
+	end
+	for _, name in { "ButtonA", "ButtonB", "DPadUp" } do
+		const w, h = PadGlyph.dimensions(name, 20)
+		Spec.equal(w, 20, `{name} width`)
+		Spec.equal(h, 20, `{name} height`)
+	end
+end)
+
 return nil

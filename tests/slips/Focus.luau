@@ -171,6 +171,18 @@ const MUTANTS: { { file: string, from: string, to: string, breaks: string } } = 
 		to = 'if at:IsA("GuiObject") and not at.Interactable then',
 		breaks = "hidden controls and ancestors are skipped by focus",
 	},
+	{
+		file = "src/Steer.luau",
+		from = "return object == root or object:IsDescendantOf(root)",
+		to = "return object:IsDescendantOf(root)",
+		breaks = "a focus root itself counts as inside its own scope",
+	},
+	{
+		file = "src/Steer.luau",
+		from = "return object == root or object:IsDescendantOf(root)",
+		to = "return object == root",
+		breaks = "descendants of a focus root count as inside its scope",
+	},
 }
 
 return MUTANTS

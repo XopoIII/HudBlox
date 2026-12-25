@@ -142,7 +142,7 @@ function Ring.say(object: GuiObject?)
 				const name = item:GetAttribute("PadKey")
 				const key = if type(name) == "string" then Enum.KeyCode:FromName(name) else nil
 				if key then
-					const copy = PadGlyph.cap(into, key, item.AbsoluteSize.X)
+					const copy = PadGlyph.cap(into, key, item.AbsoluteSize.Y)
 					copy.Name = Ring.SAY
 					table.insert(pairs_, { cap = item, copy = copy })
 					item.Visible = false
