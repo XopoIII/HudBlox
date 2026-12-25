@@ -217,10 +217,10 @@ end)
 -- A accepts with Buy on a pad, and the pad's focus starts there
 shopDialog.primary(buyButton)
 plain.primary(nil)
-const _inShop: boolean = HudBlox.Focus.within(buyButton)
+const _inShop: boolean, _inset: number = HudBlox.Focus.within(buyButton), HudBlox.PadGlyph.INSET
 const _corner: Frame = HudBlox.PadGlyph.corner(buyButton, Enum.KeyCode.ButtonA, HudBlox.Dialog.CAP)
-const _inset: number = HudBlox.PadGlyph.INSET
 const _shape: HudBlox.PadGlyphShape = HudBlox.PadGlyph.shape("ButtonA")
+const _capW: number, _capH: number = HudBlox.PadGlyph.dimensions("ButtonL1", 20)
 shopDialog.changed.Event:Connect(function(_open: boolean) end)
 shopDialog.setOpen(true)
 plain.setOpen(false)

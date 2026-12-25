@@ -274,11 +274,11 @@ function Tabs.mount(parent: Instance, entries: { Entry }, options: Options?): Ha
 		const left = if not vertical and reader.active() then entries[#entries] else entries[1]
 		const right = if not vertical and reader.active() then entries[1] else entries[#entries]
 		const lb = PadGlyph.cap(buttons[left.key], Enum.KeyCode.ButtonL1, Tabs.CAP)
-		lb.AnchorPoint = Vector2.new(0.5, 0.5)
-		lb.Position = UDim2.fromOffset(4, 4)
+		lb.AnchorPoint = Vector2.new(0, 0)
+		lb.Position = UDim2.fromOffset(2, 2)
 		const rb = PadGlyph.cap(buttons[right.key], Enum.KeyCode.ButtonR1, Tabs.CAP)
-		rb.AnchorPoint = Vector2.new(0.5, 0.5)
-		rb.Position = UDim2.new(1, -4, 0, 4)
+		rb.AnchorPoint = Vector2.new(1, 0)
+		rb.Position = UDim2.new(1, -2, 0, 2)
 		bind()
 	end
 

@@ -43,6 +43,11 @@ Spec.test("Steer.shown requires every ancestor and control to be visible and int
 	const other = roblox.Instance.new("Frame")
 	Spec.equal(helper.shown(Steer.shown, button, other), false, "control outside root is not shown")
 
+	Spec.equal(helper.shown(Steer.inside, root, root), true, "root is inside itself")
+	Spec.equal(helper.shown(Steer.inside, layer, root), true, "child is inside root")
+	Spec.equal(helper.shown(Steer.inside, button, root), true, "descendant is inside root")
+	Spec.equal(helper.shown(Steer.inside, other, root), false, "stranger is outside root")
+
 	root:Destroy()
 	other:Destroy()
 end)

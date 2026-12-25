@@ -21,6 +21,11 @@ const WAYS: { { way: Way, dx: number, dy: number } } = {
 	{ way = "right", dx = 1, dy = 0 },
 }
 
+--> Whether `object` is `root` itself or stands inside it.
+function Steer.inside(object: Instance, root: Instance): boolean
+	return object == root or object:IsDescendantOf(root)
+end
+
 --> Whether `object` is drawn and interactable in the panel `root`: it and everything between them
 --> visible and interactable.
 function Steer.shown(object: GuiObject, root: GuiBase2d): boolean

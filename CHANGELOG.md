@@ -3,6 +3,39 @@
 Every release is listed here, newest first. The format follows Keep a Changelog, and versions follow
 semantic versioning.
 
+## 0.24.5 - 2026-12-25
+
+`Focus.within` now recognizes the active focus root itself as inside its own scope, and `PadGlyph`
+renders every gamepad button cap on an opaque, high-contrast pill or disc that stays readable over
+both light and dark UI surfaces.
+
+### Added
+
+- **`Steer.inside(object, root)`** and **`PadGlyph.dimensions(name, size)`**: pure scope-containment
+  and cap-sizing rules (`BUMPER_ASPECT = 1.4` for bumpers/triggers; square for face and D-pad caps).
+
+### Fixed
+
+- **`Focus.within(root)` returning false for the active root**: delegates to `Steer.inside`, which
+  checks `object == root or object:IsDescendantOf(root)` so modal-scoped tab strips and shortcuts
+  bound to `dialog.panel` (or a custom `Focus.push` root) receive bumper and trigger input.
+- **`PadGlyph.cap` transparency bleed and squished bumpers/triggers**: renders an opaque dark
+  `Plate` (`PLATE = { 22, 24, 30 }`, `BackgroundTransparency = 0`) with a crisp light border
+  (`EDGE = { 220, 224, 232 }`) and `ScaleType.Fit` under every engine glyph, widens bumpers and
+  triggers into pills (`dimensions`), copies bumper height in `Ring.say`, and keeps `Tabs` LB/RB
+  caps inside their end tabs without overhanging sibling containers.
+
+### Evidence
+
+- 241 specs pass and 348 of 348 mutants are killed on LuneBlox.
+- The type check under both solvers, the demo place build, the pesde package check, and the strict,
+  file-size, English, format and lint gates pass.
+
+### Not done
+
+- Instance-level `PadGlyph.cap`, `Tabs`, and `Focus.within` rendering and controller input are
+  type-checked here and verified visually in the consuming game's Studio pass.
+
 ## 0.24.4 - 2026-12-24
 
 `Badge` accepts an optional `most` cap so games can display two-digit counts such as `10..99` and
