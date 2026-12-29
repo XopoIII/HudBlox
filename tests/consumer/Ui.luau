@@ -10,8 +10,17 @@ const function mount(parent: Instance)
 	Hud.Native.text(first.frame, "Fish a Little", 40, { align = Enum.TextXAlignment.Center })
 	first.setVersion("v2")
 	first.destroy()
-	const dialog: Hud.DialogHandle =
-		Hud.Dialog.new(parent, "Slots", "", 620, 600, { minimumHit = 44, scale = 1, onClose = function() end })
+	const side: Hud.DialogCloseSide = "right"
+	const dialog: Hud.DialogHandle = Hud.Dialog.new(
+		parent,
+		"Slots",
+		"",
+		620,
+		600,
+		{ minimumHit = 44, scale = 1, closeSide = side, onClose = function() end }
+	)
+	const _sheetAttr: string = Hud.Dialog.SHEET_ATTRIBUTE
+	const _reserve: number = Hud.DialogGeometry.rightCloseReserve(44)
 	const column = Hud.DialogColumn.mount(dialog.body)
 	const surface = Hud.Surface.mount(column, { kind = "panel", size = UDim2.new(1, 0, 0, 160), padding = 12 })
 	const row = Hud.Surface.row(surface, { height = 48, gap = 8 })

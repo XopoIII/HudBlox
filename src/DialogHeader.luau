@@ -2,6 +2,7 @@
 --- A dialog's title row: the close button on the left as in the Escape menu, the title beside it,
 --- and the divider under them. The row is where a framed dialog keeps it, or on the platform's own
 --- line when the dialog is a sheet and its panel begins at the device's top edge.
+const DialogGeometry = require("./DialogGeometry")
 const Native = require("./Native")
 const PadGlyph = require("./PadGlyph")
 const Rtl = require("./Rtl")
@@ -12,6 +13,9 @@ const DialogHeader = {}
 --- The height of a framed dialog's header, and the size of a pad's picture on its X.
 const Dialog = { HEAD_H = 48, CAP = 20 }
 
+--- Which side of the header holds the close button. Left is the Roblox Escape-menu default.
+export type CloseSide = "left" | "right"
+
 --- Where a sheet's header goes, in the panel's own units: the platform's line, and the room kept at
 --- each end for what the game does not own.
 export type Line = {
@@ -21,8 +25,10 @@ export type Line = {
 	height: number,
 	--- The room kept at its left for the platform's own capsules: the header's ink begins there.
 	left: number,
-	--- The room kept at its right for the game's own corner.
+	--- The room kept at its right for the game's own corner (shifted capsules when close is right).
 	right: number,
+	--- Optional right-edge alignment offset inside the panel's side padding (for right close).
+	rightEdge: number?,
 	--- Optional air between the sheet's header row and its divider.
 	dividerGap: number?,
 }
@@ -43,11 +49,13 @@ function DialogHeader.mount(
 	room: number?,
 	headerHeight: number?,
 	titleSize: number?,
-	headerGap: number?
+	headerGap: number?,
+	closeSide: CloseSide?
 ): Header
 	const air = room or 0
 	const framedH = headerHeight or Dialog.HEAD_H
 	const framedGap = headerGap or 0
+	const rightClose = closeSide == "right"
 	const header = Instance.new("Frame")
 	header.Name = "Header"
 	header.BackgroundTransparency = 1
@@ -69,9 +77,11 @@ function DialogHeader.mount(
 	close.Position = UDim2.new(1, 0, 0, framedTop)
 	-- The last place a gamepad's focus starts (`Pick`).
 	close.SelectionOrder = 1000
-	-- Built with the close button at the right and mirrored once, whatever the locale: the X stands
-	-- on the left, as the Escape menu's does, and the title takes the rest of the row.
-	Rtl.mirror(header)
+	-- Built with the close button at the right and mirrored once when left-closing, whatever the
+	-- locale: the X stands on the left as the Escape menu's does unless `closeSide == "right"`.
+	if not rightClose then
+		Rtl.mirror(header)
+	end
 	PadGlyph.corner(close, Enum.KeyCode.ButtonB, Dialog.CAP)
 
 	const divider = Instance.new("Frame")
@@ -88,12 +98,18 @@ function DialogHeader.mount(
 		const height = if line then line.height else framedH
 		const left = if line then line.left else 0
 		const right = if line then line.right else 0
+		const edge = if line and line.rightEdge then line.rightEdge else 0
 		header.Position = UDim2.fromOffset(left, top)
-		header.Size = UDim2.new(1, -(left + right), 0, height)
-		head.Size = UDim2.new(1, -hit - 8, 0, height)
-		-- Only the X's line moves: its side was mirrored once at mount, and setting it again would
-		-- put it back on the right. A sheet's X shares the platform's line; a framed dialog keeps
-		-- it centred in its own header.
+		if rightClose then
+			header.Size = UDim2.new(1, -(left + edge), 0, height)
+			const trim = DialogGeometry.rightCloseTitleTrim(hit, 8, if line then right else 0)
+			head.Size = UDim2.new(1, -trim, 0, height)
+		else
+			header.Size = UDim2.new(1, -(left + right), 0, height)
+			head.Size = UDim2.new(1, -hit - 8, 0, height)
+		end
+		-- Only the X's line moves: its side was fixed at mount. A sheet's X shares the platform's
+		-- line; a framed dialog keeps it centred in its own header.
 		const place = close.Position
 		const y = if line then math.max(0, (height - hit) // 2) else framedTop
 		close.Position = UDim2.new(place.X.Scale, place.X.Offset, 0, y)

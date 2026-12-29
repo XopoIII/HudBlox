@@ -197,4 +197,17 @@ Spec.test("a sheet header clears Roblox's capsules by Measure.GAP and gives its 
 	Spec.equal(DialogGeometry.sheetBodyTop(), 69, "8 px air below the 1 px divider at y = 60")
 end)
 
+Spec.test("a right-closing sheet aligns its X with Measure.EDGE and trims the title past shifted capsules", function()
+	Spec.equal(DialogGeometry.sheetHeaderRight(14), 2, "14 px side padding needs 2 px more to hit Measure.EDGE (16)")
+	Spec.equal(DialogGeometry.sheetHeaderRight(16), 0, "16 px side padding already hits Measure.EDGE")
+	Spec.equal(DialogGeometry.sheetHeaderRight(20), 0, "wider padding never turns negative")
+	Spec.equal(DialogGeometry.sheetHeaderRight(-4), 16, "negative padding clamps to zero before subtracting from EDGE")
+	Spec.equal(DialogGeometry.rightCloseTitleTrim(44, 8, 296), 348, "hit + gap + shifted capsules")
+	Spec.equal(DialogGeometry.rightCloseTitleTrim(44, 8, 0), 52, "framed header without shifted capsules")
+	Spec.equal(DialogGeometry.rightCloseTitleTrim(-4, -2, -10), 0, "negative inputs clamp cleanly to zero")
+	Spec.equal(DialogGeometry.rightCloseReserve(44), 52, "44 px close button plus 8 px Measure.GAP")
+	Spec.equal(DialogGeometry.rightCloseReserve(32), 52, "smaller hit still clears a full Measure.HEIGHT capsule slot")
+	Spec.equal(DialogGeometry.rightCloseReserve(56), 64, "larger hit reserves its own width plus Measure.GAP")
+end)
+
 return {}

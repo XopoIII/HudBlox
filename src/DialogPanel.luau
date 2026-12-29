@@ -29,6 +29,8 @@ export type Options = {
 	--- Room a sheet keeps at the right of its line for the game's own corner.
 	reserve: number,
 	minimumHit: number?,
+	--- Which side of the header holds the close button. Left when omitted.
+	closeSide: DialogHeader.CloseSide?,
 	--- The fill, corner, scrim and shading a game wants instead of Roblox's own panel.
 	skin: DialogSkin.Skin?,
 	--- Whether the reader reads right to left, which the footer's row follows.
@@ -159,7 +161,16 @@ function DialogPanel.new(options: Options): Panel
 	blocker.Selectable = false
 	blocker.Parent = panel
 
-	const head = DialogHeader.mount(panel, options.title, options.minimumHit, side, headH, skin.titleSize, headGap)
+	const head = DialogHeader.mount(
+		panel,
+		options.title,
+		options.minimumHit,
+		side,
+		headH,
+		skin.titleSize,
+		headGap,
+		options.closeSide
+	)
 	-- A page carries its own line: the header and its divider are not drawn, and the body is the
 	-- whole panel.
 	if page then
@@ -198,6 +209,7 @@ function DialogPanel.new(options: Options): Panel
 				height = Measure.HEIGHT,
 				left = DialogGeometry.sheetHeaderLeft(SafeArea.topbarFreeX(gui) / chrome, side),
 				right = reserve,
+				rightEdge = if options.closeSide == "right" then DialogGeometry.sheetHeaderRight(side) else nil,
 				dividerGap = DialogGeometry.SHEET_DIVIDER_GAP,
 			}
 			else nil)

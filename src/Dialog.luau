@@ -24,6 +24,7 @@
 --- The close button stands on the left and the title beside it, as in the Escape menu; the title's
 --- text starts where the game's reader starts (`Host`).
 const DialogGeometry = require("./DialogGeometry")
+const DialogHeader = require("./DialogHeader")
 const DialogPanel = require("./DialogPanel")
 const DialogSkin = require("./DialogSkin")
 const Focus = require("./Focus")
@@ -43,8 +44,12 @@ Dialog.TOP_PAD = 12
 Dialog.DISPLAY_ORDER = 10
 --- The PlayerGui attribute that counts the dialogs that are up, for whatever steps aside for one.
 Dialog.OPEN_ATTRIBUTE = "ModalsOpen"
+--- The PlayerGui attribute that counts open right-closing sheet dialogs so a top bar can shift left.
+Dialog.SHEET_ATTRIBUTE = "SheetsOpen"
 --- The size of a pad's picture on the X and on the primary button, in pixels.
 Dialog.CAP = 20
+
+export type CloseSide = DialogHeader.CloseSide
 
 export type Options = {
 	--- What the game keeps at the bottom of the screen (`DialogGeometry.Bottom`). None when left out.
@@ -73,6 +78,8 @@ export type Options = {
 	--- The panel's fill, corner, scrim and shading, when a game wants its own room rather than
 	--- Roblox's Escape-menu panel. Every field left out is Roblox's own.
 	skin: DialogSkin.Skin?,
+	--- Which side of the header holds the close button. Left (Escape-menu default) when omitted.
+	closeSide: CloseSide?,
 }
 
 export type Dialog = {
@@ -115,6 +122,8 @@ function Dialog.new(
 	const rtl = Host.rtl()
 	const scope = `modal:{guiCounter}`
 
+	const closeSide = if options then options.closeSide else nil
+	const rightClose = closeSide == "right"
 	const deck = DialogPanel.new({
 		name = name,
 		title = title,
@@ -124,13 +133,26 @@ function Dialog.new(
 		sheet = sheet,
 		reserve = reserve,
 		minimumHit = if options then options.minimumHit else nil,
+		closeSide = closeSide,
 		skin = if options then options.skin else nil,
 		rtl = rtl.active(),
 		display = Dialog.DISPLAY_ORDER,
 	})
 	const gui, panel, body, backdrop = deck.gui, deck.panel, deck.body, deck.backdrop
-	local open, dead = false, false
+	local open, dead, sheetCounted = false, false, false
 	const changed = Instance.new("BindableEvent")
+	const function syncSheet(wantSheet: boolean)
+		const active = rightClose and open and wantSheet
+		if active == sheetCounted then
+			return
+		end
+		sheetCounted = active
+		const up = playerGui:GetAttribute(Dialog.SHEET_ATTRIBUTE)
+		playerGui:SetAttribute(
+			Dialog.SHEET_ATTRIBUTE,
+			math.max((if type(up) == "number" then up else 0) + (if active then 1 else -1), 0)
+		)
+	end
 	const function place()
 		const chrome = math.max(1, if options and options.scale then options.scale else SafeArea.chromeScale())
 		const size, strip = gui.AbsoluteSize, SafeArea.topStrip(gui)
@@ -146,6 +168,7 @@ function Dialog.new(
 		if cover then
 			cover(open and not frame.clearsBottom)
 		end
+		syncSheet(sheeted)
 		deck.place(frame, sheeted, chrome)
 	end
 	const unbind = SafeArea.bind(gui, place)
@@ -177,6 +200,7 @@ function Dialog.new(
 				end,
 			})
 		else
+			syncSheet(false)
 			if cover then
 				cover(false)
 			end
@@ -199,6 +223,7 @@ function Dialog.new(
 		end
 		dead = true
 		state.destroy()
+		syncSheet(false)
 		unbind()
 		backConnection:Disconnect()
 		closeConnection:Disconnect()

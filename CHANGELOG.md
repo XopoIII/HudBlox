@@ -3,6 +3,33 @@
 Every release is listed here, newest first. The format follows Keep a Changelog, and versions follow
 semantic versioning.
 
+## 0.25.0 - 2026-12-29
+
+`Dialog` supports right-aligned close buttons (`closeSide = "right"`) on both framed desktop dialogs
+and full-screen mobile sheets, keeping the X rightmost on Roblox's top bar while tracking open
+right-closing sheets in `Dialog.SHEET_ATTRIBUTE` (`"SheetsOpen"`) so hosts can shift `TopBar`
+capsules left via `row.rightReserve`.
+
+### Added
+
+- **`Dialog.Options.closeSide` (`"left" | "right"?`)** and **`Dialog.SHEET_ATTRIBUTE` (`"SheetsOpen"`)**:
+  keeps `"left"` (Escape-menu default) when omitted; places X on the right edge when `"right"` and
+  tracks open right-closing sheet count on `PlayerGui` across open, close, resize and teardown.
+- **`DialogGeometry.sheetHeaderRight(side)`**, **`DialogGeometry.rightCloseTitleTrim(hit, gap, reserve)`**,
+  and **`DialogGeometry.rightCloseReserve(hit)`**: pure placement rules aligning rightmost sheet X
+  with `Measure.EDGE` and trimming sheet titles past shifted top-bar capsules.
+
+### Evidence
+
+- 242 specs pass and 354 of 354 mutants are killed on LuneBlox.
+- The type check under both solvers, the demo place build, the pesde package check, and the strict,
+  file-size, English, format and lint gates pass.
+
+### Not done
+
+- Instance-level `closeSide = "right"` dialog rendering and live `TopBar.rightReserve` shifts are
+  type-checked here and verified visually in the consuming game's Studio pass.
+
 ## 0.24.5 - 2026-12-25
 
 `Focus.within` now recognizes the active focus root itself as inside its own scope, and `PadGlyph`
