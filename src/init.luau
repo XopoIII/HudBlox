@@ -95,6 +95,7 @@ export type HostHooks = Host.Hooks
 export type PadAct = Host.PadAct
 export type Motion = Host.Motion
 export type DialogOptions = Dialog.Options
+export type DialogCloseSide = Dialog.CloseSide
 export type DialogHandle = Dialog.Dialog
 export type DialogSkinOptions = DialogSkin.Skin
 export type DialogLook = DialogSkin.Resolved

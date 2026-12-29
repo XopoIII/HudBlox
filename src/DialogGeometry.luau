@@ -195,4 +195,19 @@ function DialogGeometry.sheetBodyTop(): number
 	return DialogGeometry.sheetDividerY() + 1 + DialogGeometry.ROW_GAP
 end
 
+--> Extra inset inside `side` so a right-anchored sheet close button sits flush at `Measure.EDGE`.
+function DialogGeometry.sheetHeaderRight(side: number): number
+	return math.max(0, Measure.EDGE - math.max(0, side))
+end
+
+--> Width a right-anchored close button plus any shifted top-bar capsules take from the title row.
+function DialogGeometry.rightCloseTitleTrim(hit: number, gap: number, reserve: number): number
+	return math.max(0, hit) + math.max(0, gap) + math.max(0, reserve)
+end
+
+--> TopBar `rightReserve` width needed to shift top-right capsules clear of a rightmost close button.
+function DialogGeometry.rightCloseReserve(hit: number): number
+	return math.max(hit, Measure.HEIGHT) + Measure.GAP
+end
+
 return DialogGeometry
